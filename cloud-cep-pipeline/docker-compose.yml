@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  consulta-cep-api:
+    # Imagem que será publicada no Docker Hub
+    image: caleebe/consulta-cep-api:latest
+    container_name: consulta-cep-api
+    ports:
+      - "8080:8080"
+    restart: always
+    environment:
+      - PYTHONPATH=/app/src

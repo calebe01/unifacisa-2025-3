@@ -1,0 +1,59 @@
+image: python:3.11
+
+stages:
+  - build
+  - qualidade_codigo
+  - test
+  - entrega_continua
+
+instalar_dependencias:
+  stage: build
+  script:
+    - python -m venv .venv
+    - source .venv/bin/activate
+    - pip install -r requirements.txt
+  artifacts:
+    paths:
+      - .venv/
+    expire_in: 1h
+
+# Job de linting com flake8
+verificar_qualidade_codigo:
+  stage: qualidade_codigo
+  dependencies:
+    - instalar_dependencias
+  before_script:
+    - source .venv/bin/activate
+  script:
+    - echo "Executando verificação de qualidade de código com flake8..."
+    - flake8 src/ tests/ --max-line-length=88 --extend-ignore=E203,W503
+    - echo "Verificação de qualidade de código concluída com sucesso!"
+  allow_failure: false
+  artifacts:
+    when: always
+    expire_in: 1h
+
+executar_testes:
+  stage: test
+  dependencies:
+    - instalar_dependencias
+    - verificar_qualidade_codigo
+  before_script:
+    - export PYTHONPATH=$PYTHONPATH:$CI_PROJECT_DIR/src
+  script:
+    - source .venv/bin/activate
+    - pytest tests/
+    - pytest -s
+
+# Configurar no GitLab CI/CD Variables:
+# - DOCKER_USERNAME: seu_usuario_docker
+# - DOCKER_TOKEN: seu_token_docker_hub (masked & protected)
+
+construir_imagem:
+  stage: construir
+  services:
+    - docker:dind
+  dependencies:
+    - executar_testes
+  before_script:
+    - echo $DOCKER_TOKEN | docker login -u $DOCKER_USERNAME --password-stdin

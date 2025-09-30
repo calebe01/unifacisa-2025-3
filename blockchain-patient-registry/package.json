@@ -1,0 +1,22 @@
+{
+  "name": "patient-registry",
+  "version": "1.0.0",
+  "description": "Sistema de cadastro de pacientes usando blockchain",
+  "main": "index.js",
+  "scripts": {
+    "compile": "node compile.js",
+    "deploy": "node deploy.js",
+    "build": "npm run compile && npm run deploy",
+    "serve": "npx http-server . -p 8080 -c-1"
+  },
+  "keywords": ["blockchain", "solidity", "web3", "patients"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "web3": "^1.10.4",
+    "solc": "^0.8.21"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
