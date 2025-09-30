@@ -40,7 +40,7 @@ unifacisa-2025-3/
 
 ## 👨‍🎓 Autor
 
-**Desenvolvido por**: [Seu Nome]  
+**Desenvolvido por**: Calebe de Paulo Silva Nóbrega  
 **Período**: 2025.3  
 **Instituição**: Unifacisa
 
